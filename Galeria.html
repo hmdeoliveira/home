@@ -948,6 +948,8 @@
   </footer>
 
   <script>
+    const IMG_DIR = 'img/';
+
     const GALLERY_DATA = [
       // GERAÇÃO 1 — PAIS (#2 - #3)
       {
@@ -1067,7 +1069,7 @@
         spouseSosa: 16, spouseName: 'Clemente José de Oliveira (#16)',
         photo: 'Joaquina.jpg', alts: ['joaquina.jpg'],
         missing: true,
-        note: 'Sem fotografia preservada até o momento (Mãe Dindinha · Joaquina.jpg).',
+        note: 'Sem fotografia preservada até o momento (Mãe Dindinha · img/Joaquina.jpg).',
         bio: 'Joaquina Maria do Espírito Santo, lembrada na família como Mãe Dindinha.'
       },
       {
@@ -1128,6 +1130,10 @@
     let filteredList = [...GALLERY_DATA];
     let currentModalSosa = null;
 
+    function getPhotoPath(filename) {
+      return `${IMG_DIR}${filename}`;
+    }
+
     function placeholderHTML(anc) {
       return `
         <div class="portrait-placeholder">
@@ -1137,7 +1143,7 @@
             <path d="M23 82 C23 65 35 56 50 56 C65 56 77 65 77 82" stroke="#4d4845" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
           <div class="placeholder-title">${anc.missing ? 'Sem Fotografia Preservada' : 'Foto não encontrada'}</div>
-          <div class="placeholder-sub">${anc.photo}</div>
+          <div class="placeholder-sub">${getPhotoPath(anc.photo)}</div>
         </div>
       `;
     }
@@ -1149,7 +1155,7 @@
       const alts = anc.alts || [];
       if (idx < alts.length) {
         img.dataset.altIdx = String(idx + 1);
-        img.src = alts[idx];
+        img.src = getPhotoPath(alts[idx]);
       } else {
         img.parentElement.innerHTML = placeholderHTML(anc);
       }
@@ -1162,7 +1168,7 @@
             <span class="sosa-badge">#${anc.sosa}</span>
             ${anc.ribbon ? `<span class="photo-ribbon">${anc.ribbon}</span>` : ''}
             <div class="portrait-inner">
-              <img class="portrait-img" src="${anc.photo}" alt="${anc.name}" loading="lazy" data-alt-idx="0" onerror="onPhotoError(this, ${anc.sosa})">
+              <img class="portrait-img" src="${getPhotoPath(anc.photo)}" alt="${anc.name}" loading="lazy" data-alt-idx="0" onerror="onPhotoError(this, ${anc.sosa})">
             </div>
           </div>
           <div class="portrait-caption">
@@ -1179,7 +1185,7 @@
       const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
       filteredList = GALLERY_DATA.filter(a => {
         if (!q) return true;
-        return `#${a.sosa} ${a.sosa} ${a.name} ${a.kinship} ${a.years} ${a.place} ${a.photo}`.toLowerCase().includes(q);
+        return `#${a.sosa} ${a.sosa} ${a.name} ${a.kinship} ${a.years} ${a.place} ${getPhotoPath(a.photo)}`.toLowerCase().includes(q);
       });
 
       const root = document.getElementById('gallery-root');
@@ -1260,9 +1266,10 @@
       if (!anc) return;
       currentModalSosa = sosa;
 
+      const photoPath = getPhotoPath(anc.photo);
       document.getElementById('modal-media').innerHTML =
-        `<img src="${anc.photo}" alt="${anc.name}" data-alt-idx="0" onerror="onPhotoError(this, ${anc.sosa})">`;
-      document.getElementById('modal-file').textContent = anc.photo;
+        `<img src="${photoPath}" alt="${anc.name}" data-alt-idx="0" onerror="onPhotoError(this, ${anc.sosa})">`;
+      document.getElementById('modal-file').textContent = photoPath;
       document.getElementById('modal-bin').textContent = `Binário: ${anc.sosa.toString(2)}₂`;
       document.getElementById('modal-sosa').textContent = `#${anc.sosa}`;
       document.getElementById('modal-gen').textContent = `Geração ${anc.gen}`;
