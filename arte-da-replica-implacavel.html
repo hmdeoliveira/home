@@ -17,6 +17,14 @@
   <meta property="og:url" content="https://hmdeoliveira.github.io/home/arte-da-replica-implacavel.html">
   <meta property="book:isbn" content="978-65-02-55517-0">
 
+<!--
+<div class="aviso">
+https://hmdeoliveira.github.io/myweb/Como_desarmar_a_arrogância_com_elegância.m4a
+https://hmdeoliveira.github.io/myweb/Ironia_sutil_ou_confronto_direto.m4a
+<p>Em breve!</p>
+</div>
+-->
+
   <!-- Dados Estruturados Schema.org (Google Search) -->
   <script type="application/ld+json">
   {
@@ -46,6 +54,12 @@
       "name": "Florilégio da Ironia Erudita"
     },
     "url": "https://hmdeoliveira.github.io/home/arte-da-replica-implacavel.html",
+    "associatedMedia": {
+      "@type": "AudioObject",
+      "name": "Ironia sutil ou confronto direto",
+      "encodingFormat": "audio/mp4",
+      "contentUrl": "https://hmdeoliveira.github.io/myweb/Ironia_sutil_ou_confronto_direto.m4a"
+    },
     "sameAs": [
       "https://clubedeautores.com.br/livro/a-arte-da-replica-implacavel",
       "https://agbook.com.br/livro/a-arte-da-replica-implacavel",
@@ -433,6 +447,43 @@
       white-space: nowrap;
     }
 
+
+    /* Podcast / Áudio */
+    .podcast-box {
+      background: var(--paper-alt);
+      border: 1px solid var(--gold-line);
+      border-left: 4px solid var(--gold);
+      padding: 24px 28px;
+      margin-top: 24px;
+    }
+
+    .podcast-meta {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .podcast-box h3 {
+      margin: 0 0 8px;
+    }
+
+    .podcast-box audio {
+      width: 100%;
+      margin: 14px 0 10px;
+      height: 40px;
+    }
+
+    .podcast-download {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      color: var(--mute);
+      margin: 0;
+    }
+
     /* CIP / Ficha Técnica */
     .cip-box {
       background: var(--paper-alt);
@@ -502,6 +553,7 @@
     <span><a href="https://hmdeoliveira.github.io/home/">← Hélio Magalhães de Oliveira · Página Inicial</a></span>
     <nav aria-label="Navegação da obra">
       <a href="#sobre">Sobre a obra</a>
+      <a href="#podcast">Podcast</a>
       <a href="#amostras">Amostra de verbetes</a>
       <a href="#sumario">Sumário</a>
       <a href="#ficha">Ficha catalográfica</a>
@@ -555,6 +607,24 @@
           <h3>3. Realismo Empírico, Moral e Econômico</h3>
           <p>A fleuma de Adam Smith, Milton Friedman, Keynes e Roberto Campos contra o sofisma populista, unida ao rigor de Enéas Carneiro na purgação de premissas falsas e à defesa da razão de Hitchens, Fry, Peterson e Buckley Jr.</p>
         </div>
+      </div>
+    </section>
+
+
+    <section id="podcast">
+      <h2>Podcast sobre a Obra</h2>
+      <p>Ouça a discussão em áudio gerada a partir do livro, explorando os fundamentos da retórica fria e o contraste entre a ironia sutil e o confronto direto.</p>
+
+      <div class="podcast-box">
+        <div class="podcast-meta">Episódio em Áudio · Discussão da Obra</div>
+        <h3>Ironia Sutil ou Confronto Direto?</h3>
+        <audio controls preload="metadata">
+          <source src="https://hmdeoliveira.github.io/myweb/Ironia_sutil_ou_confronto_direto.m4a" type="audio/mp4">
+          Seu navegador não suporta a reprodução direta de áudio. Utilize o link abaixo para ouvir ou baixar o arquivo.
+        </audio>
+        <p class="podcast-download">
+          Caso prefira, <a href="https://hmdeoliveira.github.io/myweb/Ironia_sutil_ou_confronto_direto.m4a" target="_blank" rel="noopener noreferrer">abra ou baixe o arquivo de áudio (.m4a)</a> diretamente.
+        </p>
       </div>
     </section>
 
